@@ -3,35 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2princess 주간 스케줄표 (큰아이 · 둘째)</title>
-  <meta name="description" content="큰아이와 둘째의 2027년 1월 주간 학원 시간표입니다." />
+  <title>2princess 주간 스케줄표 (사랑스런 다현 · 귀여운 윤서)</title>
+  <meta name="description" content="사랑스런 다현과 귀여운 윤서의 2027년 1월 주간 학원 시간표입니다." />
   <meta property="og:title" content="2princess 주간 스케줄표" />
-  <meta property="og:description" content="큰아이 · 둘째(1/4~, 1/11~) 주간 시간표 및 인쇄용 시트" />
+  <meta property="og:description" content="사랑스런 다현 · 귀여운 윤서(1/4~, 1/11~) 주간 시간표 및 인쇄용 시트" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-soft: #eef2f6;
+      --bg: #f6f7fb; --surface: #ffffff; --text: #1e293b; --muted: #64748b;
+      --border: #e2e8f0; --border-soft: #eef2f6;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-
-      /* Theme accents */
-      --rose: #db2777;
-      --rose-soft: #fdf2f8;
-      --rose-border: #fbcfe8;
-      --sky: #0284c7;
-      --sky-soft: #f0f9ff;
-      --sky-border: #bae6fd;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-      --teal-border: #99f6e4;
-
-      /* Subject palettes */
+      --rose: #db2777; --rose-soft: #fdf2f8; --rose-bd: #fbcfe8;
+      --sky: #0284c7; --sky-soft: #f0f9ff; --sky-bd: #bae6fd;
+      --teal: #0d9488; --teal-soft: #f0fdfa; --teal-bd: #99f6e4;
       --eng-bg: #e0f2fe; --eng-bd: #38bdf8; --eng-tx: #0369a1;
       --kor-bg: #ffedd5; --kor-bd: #fb923c; --kor-tx: #c2410c;
       --mth-bg: #e0e7ff; --mth-bd: #818cf8; --mth-tx: #4338ca;
@@ -41,379 +27,153 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.4;
+      background: var(--bg); color: var(--text); line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
-    .app {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
+    .app { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
 
     /* Top bar */
     .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow);
+      margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px;
     }
-
     .topbar-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f472b6, #818cf8);
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #f472b6, #818cf8); color: #fff;
+      font-weight: 800; font-size: 16px; display: flex;
+      align-items: center; justify-content: center;
     }
+    .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 12.5px; color: var(--muted); }
 
-    .brand h1 {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 13px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 13px; border-radius: 10px; cursor: pointer;
+      white-space: nowrap; transition: all 0.15s ease;
     }
-
     .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
-    .btn-primary {
-      background: #1e293b;
-      border-color: #1e293b;
-      color: #fff;
-    }
+    .btn-primary { background: #1e293b; border-color: #1e293b; color: #fff; }
     .btn-primary:hover { background: #334155; border-color: #334155; }
 
     .tabs-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border-soft);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--border-soft);
       padding-top: 12px;
     }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
-
     .tab {
-      border: 1px solid transparent;
-      background: #f1f5f9;
-      color: #475569;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      border: none; background: #f1f5f9; color: #475569; font-family: inherit;
+      font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
     }
-
     .tab:hover { background: #e2e8f0; }
-    .tab.active {
-      background: #1e293b;
-      color: #fff;
-    }
+    .tab.active { background: #1e293b; color: #fff; }
     .tab.active[data-tab="first"] { background: var(--rose); }
     .tab.active[data-tab="second-1"] { background: var(--sky); }
     .tab.active[data-tab="second-2"] { background: var(--teal); }
 
     .status-pill {
-      font-size: 12px;
-      color: #475569;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-weight: 500;
+      font-size: 12px; color: #475569; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; font-weight: 500;
     }
 
-    /* Schedule sheets */
-    .sheets {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+    /* Subject colors (shared across swatches, grid cards, mobile cards) */
+    .eng { background: var(--eng-bg); border-color: var(--eng-bd); color: var(--eng-tx); }
+    .kor { background: var(--kor-bg); border-color: var(--kor-bd); color: var(--kor-tx); }
+    .mth { background: var(--mth-bg); border-color: var(--mth-bd); color: var(--mth-tx); }
+    .sci { background: var(--sci-bg); border-color: var(--sci-bd); color: var(--sci-tx); }
+    .art { background: var(--art-bg); border-color: var(--art-bd); color: var(--art-tx); }
+    .drw { background: var(--drw-bg); border-color: var(--drw-bd); color: var(--drw-tx); border-style: dashed; }
+    .tbd {
+      background: linear-gradient(135deg, var(--mth-bg) 50%, var(--sci-bg) 50%);
+      border-color: #64748b; border-style: dashed; color: #1e293b;
     }
 
+    /* Sheets */
+    .sheets { display: flex; flex-direction: column; gap: 24px; }
     .sheet {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      --accent: var(--rose);
-      --accent-soft: var(--rose-soft);
-      --accent-border: var(--rose-border);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+      --accent: var(--rose); --accent-soft: var(--rose-soft); --accent-bd: var(--rose-bd);
     }
-
-    .sheet.theme-sky {
-      --accent: var(--sky);
-      --accent-soft: var(--sky-soft);
-      --accent-border: var(--sky-border);
-    }
-
-    .sheet.theme-teal {
-      --accent: var(--teal);
-      --accent-soft: var(--teal-soft);
-      --accent-border: var(--teal-border);
-    }
-
+    .sheet.theme-sky { --accent: var(--sky); --accent-soft: var(--sky-soft); --accent-bd: var(--sky-bd); }
+    .sheet.theme-teal { --accent: var(--teal); --accent-soft: var(--teal-soft); --accent-bd: var(--teal-bd); }
     .sheet.hidden { display: none; }
 
     .sheet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--accent-border);
-      margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 14px; flex-wrap: wrap; padding-bottom: 14px;
+      border-bottom: 2px solid var(--accent-bd); margin-bottom: 12px;
     }
-
     .sheet-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-bd); font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
     }
-
-    .sheet-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #0f172a;
-    }
-
-    .sheet-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    .sheet-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
+    .sheet-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .sheet-period-box {
-      text-align: right;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 8px 14px;
-      border-radius: 12px;
+      text-align: right; background: var(--accent-soft);
+      border: 1px solid var(--accent-bd); padding: 8px 14px; border-radius: 12px;
     }
-
-    .sheet-period-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.03em;
-    }
-
-    .sheet-period-value {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
-    }
+    .sheet-period-label { font-size: 10.5px; font-weight: 700; color: var(--accent); }
+    .sheet-period-value { font-size: 14px; font-weight: 700; color: #0f172a; }
 
     .legend-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
     }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #334155; }
+    .swatch { width: 12px; height: 12px; border-radius: 4px; border-width: 1.5px; border-style: solid; }
+    .swatch.drw, .swatch.tbd { border-style: dashed; }
+    .legend-note { font-size: 11.5px; color: var(--muted); }
 
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      border: 1.5px solid transparent;
-    }
-    .swatch.eng { background: var(--eng-bg); border-color: var(--eng-bd); }
-    .swatch.kor { background: var(--kor-bg); border-color: var(--kor-bd); }
-    .swatch.mth { background: var(--mth-bg); border-color: var(--mth-bd); }
-    .swatch.sci { background: var(--sci-bg); border-color: var(--sci-bd); }
-    .swatch.art { background: var(--art-bg); border-color: var(--art-bd); }
-    .swatch.drw { background: var(--drw-bg); border-color: var(--drw-bd); border-style: dashed; }
-    .swatch.tbd {
-      background: linear-gradient(135deg, var(--mth-bg) 50%, var(--sci-bg) 50%);
-      border-color: #94a3b8;
-      border-style: dashed;
-    }
-
-    .legend-note {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Desktop & Print Timetable Grid */
+    /* Grid */
     .grid-wrap {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #fff;
+      border: 1.5px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: #fff;
     }
-
-    .grid-head {
-      display: grid;
-      grid-template-columns: 64px repeat(var(--cols), minmax(0, 1fr));
-      background: var(--accent-soft);
-      border-bottom: 1.5px solid #cbd5e1;
+    .grid-head, .grid-body {
+      display: grid; grid-template-columns: 64px repeat(var(--cols), minmax(0, 1fr));
     }
-
+    .grid-head { background: var(--accent-soft); border-bottom: 1.5px solid #cbd5e1; }
     .grid-head-cell {
-      padding: 9px 6px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
-      border-left: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      padding: 9px 6px; text-align: center; font-size: 13px; font-weight: 700;
+      color: #0f172a; border-left: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; gap: 4px;
     }
+    .grid-head-cell:first-child { border-left: none; font-size: 11.5px; color: var(--accent); }
+    .grid-head-cell.weekend { color: var(--accent); }
+    .grid-head-date { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .today-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-    .grid-head-cell:first-child {
-      border-left: none;
-      font-size: 11.5px;
-      color: var(--accent);
-    }
-
-    .grid-head-cell.weekend {
-      color: var(--accent);
-    }
-
-    .grid-head-date {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .today-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .grid-body {
-      position: relative;
-      display: grid;
-      grid-template-columns: 64px repeat(var(--cols), minmax(0, 1fr));
-      height: var(--grid-h, 480px);
-    }
-
-    .time-axis {
-      position: relative;
-      background: #f8fafc;
-      border-right: 1px solid #cbd5e1;
-    }
-
+    .grid-body { position: relative; height: var(--grid-h, 480px); }
+    .time-axis { position: relative; background: #f8fafc; border-right: 1px solid #cbd5e1; }
     .time-tick {
-      position: absolute;
-      left: 0;
-      right: 8px;
-      transform: translateY(-50%);
-      text-align: right;
-      font-size: 11px;
-      font-weight: 600;
-      color: #64748b;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
+      position: absolute; left: 0; right: 8px; transform: translateY(-50%);
+      text-align: right; font-size: 11px; font-weight: 600; color: #64748b;
+      font-variant-numeric: tabular-nums; line-height: 1;
     }
     .time-tick.first { transform: translateY(2px); }
     .time-tick.last { transform: translateY(-100%); padding-bottom: 2px; }
 
     .day-col {
-      position: relative;
-      border-left: 1px solid var(--border);
+      position: relative; border-left: 1px solid var(--border);
       background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
+        to bottom, transparent 0,
         transparent calc((100% / var(--hours)) - 1px),
         #eef2f6 calc((100% / var(--hours)) - 1px),
         #eef2f6 calc(100% / var(--hours))
@@ -423,255 +183,77 @@
     .day-col.weekend-col { background-color: #fcfcff; }
 
     .event-card {
-      position: absolute;
-      left: 5px;
-      right: 5px;
-      border-radius: 9px;
-      border: 1.5px solid transparent;
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-      min-width: 0;
+      position: absolute; left: 5px; right: 5px; border-radius: 9px;
+      border-width: 1.5px; border-style: solid; padding: 6px 8px;
+      display: flex; flex-direction: column; justify-content: center;
+      overflow: hidden; min-width: 0;
     }
-
-    .event-card.eng { background: var(--eng-bg); border-color: var(--eng-bd); color: var(--eng-tx); }
-    .event-card.kor { background: var(--kor-bg); border-color: var(--kor-bd); color: var(--kor-tx); }
-    .event-card.mth { background: var(--mth-bg); border-color: var(--mth-bd); color: var(--mth-tx); }
-    .event-card.sci { background: var(--sci-bg); border-color: var(--sci-bd); color: var(--sci-tx); }
-    .event-card.art { background: var(--art-bg); border-color: var(--art-bd); color: var(--art-tx); }
-    .event-card.drw { background: var(--drw-bg); border-color: var(--drw-bd); color: var(--drw-tx); border-style: dashed; }
     .event-card.tbd {
       background: linear-gradient(180deg, var(--mth-bg) 0%, var(--mth-bg) 49%, var(--sci-bg) 51%, var(--sci-bg) 100%);
-      border-color: #64748b;
-      border-style: dashed;
-      color: #1e293b;
-      justify-content: space-between;
-      padding: 8px 8px;
+      border-style: dashed; justify-content: space-between; padding: 8px;
     }
-
-    .event-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .event-subject {
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .event-card.drw, .event-card.dashed { border-style: dashed; }
+    .event-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .event-subject { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
     .event-badge {
-      font-size: 9.5px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid currentColor;
-      border-radius: 999px;
-      padding: 1px 6px;
-      line-height: 1.3;
-      white-space: nowrap;
+      font-size: 9.5px; font-weight: 700; background: rgba(255, 255, 255, 0.88);
+      border: 1px solid currentColor; border-radius: 999px;
+      padding: 1px 6px; line-height: 1.3; white-space: nowrap;
     }
-
-    .event-time {
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.9;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
+    .event-time { font-size: 11px; font-weight: 600; opacity: 0.92; margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .event-note {
-      font-size: 10px;
-      font-weight: 600;
-      margin-top: 4px;
-      padding-top: 3px;
-      border-top: 1px dashed rgba(30, 41, 59, 0.25);
-      line-height: 1.4;
-      white-space: pre-line;
-      color: #334155;
+      font-size: 10px; font-weight: 600; margin-top: 4px; padding-top: 3px;
+      border-top: 1px dashed rgba(30, 41, 59, 0.25); line-height: 1.4;
+      white-space: pre-line; color: #334155;
     }
-
-    .event-card.compact {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      gap: 4px;
-    }
+    .event-card.compact { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 8px; gap: 4px; }
     .event-card.compact .event-subject { font-size: 12px; }
     .event-card.compact .event-time { margin-top: 0; font-size: 10.5px; }
 
     .gap-band {
-      position: absolute;
-      left: 6px;
-      right: 6px;
-      border-radius: 6px;
-      background: repeating-linear-gradient(
-        -45deg,
-        #f8fafc,
-        #f8fafc 4px,
-        #f1f5f9 4px,
-        #f1f5f9 8px
-      );
-      border: 1px dashed #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 600;
-      color: #64748b;
-      text-align: center;
-      padding: 0 4px;
-      overflow: hidden;
-      white-space: nowrap;
+      position: absolute; left: 6px; right: 6px; border-radius: 6px;
+      background: repeating-linear-gradient(-45deg, #f8fafc, #f8fafc 4px, #f1f5f9 4px, #f1f5f9 8px);
+      border: 1px dashed #cbd5e1; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; color: #64748b; padding: 0 4px; overflow: hidden; white-space: nowrap;
     }
 
     /* Mobile day cards */
-    .mobile-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .m-day {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #fff;
-    }
-
+    .mobile-wrap { display: none; flex-direction: column; gap: 10px; }
+    .m-day { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
     .m-day-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 14px;
-      background: var(--accent-soft);
-      border-bottom: 1px solid var(--accent-border);
-      font-weight: 700;
-      font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 14px; background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-bd); font-weight: 700; font-size: 14px;
     }
-
-    .m-day-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .m-day-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .m-item {
-      border: 1.5px solid transparent;
-      border-radius: 10px;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      border-width: 1.5px; border-style: solid; border-radius: 10px;
+      padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .m-item.eng { background: var(--eng-bg); border-color: var(--eng-bd); color: var(--eng-tx); }
-    .m-item.kor { background: var(--kor-bg); border-color: var(--kor-bd); color: var(--kor-tx); }
-    .m-item.mth { background: var(--mth-bg); border-color: var(--mth-bd); color: var(--mth-tx); }
-    .m-item.sci { background: var(--sci-bg); border-color: var(--sci-bd); color: var(--sci-tx); }
-    .m-item.art { background: var(--art-bg); border-color: var(--art-bd); color: var(--art-tx); }
-    .m-item.drw { background: var(--drw-bg); border-color: var(--drw-bd); color: var(--drw-tx); border-style: dashed; }
-    .m-item.tbd {
-      background: linear-gradient(135deg, var(--mth-bg) 50%, var(--sci-bg) 50%);
-      border-color: #64748b;
-      border-style: dashed;
-      color: #1e293b;
-    }
-
-    .m-item-left { display: flex; flex-direction: column; gap: 2px; }
+    .m-item.drw, .m-item.tbd, .m-item.dashed { border-style: dashed; }
     .m-item-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .m-item-time { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .m-item-time { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
     .m-item-sub { font-size: 11px; color: #334155; font-weight: 600; white-space: pre-line; text-align: right; }
-
     .m-gap {
-      font-size: 11px;
-      color: #64748b;
-      text-align: center;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-weight: 600;
+      font-size: 11px; color: #64748b; text-align: center; background: #f8fafc;
+      border: 1px dashed #cbd5e1; border-radius: 8px; padding: 4px 8px; font-weight: 600;
     }
 
-    /* Footer notes & memo */
-    .sheet-footer {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .info-box, .memo-box {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 11px 14px;
-    }
-
-    .box-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 6px;
-      letter-spacing: 0.01em;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 11.5px;
-      color: #334155;
-    }
+    /* Footer */
+    .sheet-footer { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; margin-top: 14px; }
+    .info-box, .memo-box { border: 1px solid var(--border); background: #f8fafc; border-radius: 12px; padding: 11px 14px; }
+    .box-title { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #334155; }
     .info-list li { padding-left: 11px; position: relative; }
-    .info-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    .memo-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .memo-line {
-      border-bottom: 1px dashed #cbd5e1;
-      height: 12px;
-    }
+    .info-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+    .memo-lines { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+    .memo-line { border-bottom: 1px dashed #cbd5e1; height: 12px; }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #0f172a;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 100;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #0f172a; color: #fff; font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 100;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -685,67 +267,42 @@
       .sheet-footer { grid-template-columns: 1fr; }
     }
 
-    /* A4 Landscape Print: 1 schedule per page */
-    @page {
-      size: A4 landscape;
-      margin: 8mm;
-    }
-
+    @page { size: A4 landscape; margin: 8mm; }
     @media print {
-      html, body {
-        background: #fff !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+      html, body { background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .app { max-width: none; padding: 0; margin: 0; }
       .no-print, .toast, .today-dot, .mobile-wrap { display: none !important; }
       .grid-wrap { display: block !important; }
       .sheets { display: block; }
-
       .sheet {
-        box-shadow: none !important;
-        border: 1.5px solid #cbd5e1 !important;
-        border-radius: 10px !important;
-        padding: 5.5mm 6.5mm !important;
-        margin: 0 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        break-after: page;
-        page-break-after: always;
+        box-shadow: none !important; border: 1.5px solid #cbd5e1 !important;
+        border-radius: 10px !important; padding: 5mm 6mm !important; margin: 0 !important;
+        break-inside: avoid; page-break-inside: avoid;
+        break-after: page; page-break-after: always;
       }
-      .sheet.last-visible {
-        break-after: auto;
-        page-break-after: auto;
-      }
+      .sheet.last-visible { break-after: auto; page-break-after: auto; }
       .sheet.hidden { display: none !important; }
-
-      .sheet-header { padding-bottom: 3mm; margin-bottom: 2.5mm; }
-      .sheet-title { font-size: 18pt; }
-      .sheet-sub { font-size: 9pt; }
-      .sheet-period-value { font-size: 10.5pt; }
-      .legend-bar { margin-bottom: 2.5mm; }
+      .sheet-header { padding-bottom: 2.5mm; margin-bottom: 2mm; }
+      .sheet-title { font-size: 17pt; }
+      .sheet-sub { font-size: 8.5pt; }
+      .sheet-period-value { font-size: 10pt; }
+      .legend-bar { margin-bottom: 2mm; }
       .legend-item { font-size: 8.5pt; }
-      .legend-note { font-size: 8pt; }
-
-      .grid-body { height: 118mm !important; }
-      .grid-head-cell { padding: 2mm 1mm; font-size: 9.5pt; }
+      .legend-note { font-size: 7.5pt; }
+      .grid-body { height: 108mm !important; }
+      .grid-head-cell { padding: 1.8mm 1mm; font-size: 9.5pt; }
       .event-subject { font-size: 9.5pt; }
       .event-time { font-size: 8pt; }
       .event-card.compact .event-subject { font-size: 8.5pt; }
       .event-card.compact .event-time { font-size: 7.5pt; }
-      .event-badge { font-size: 7pt; }
-      .event-note { font-size: 7.2pt; }
-      .gap-band { font-size: 7pt; }
-
-      .sheet-footer {
-        grid-template-columns: 1.5fr 1fr !important;
-        gap: 3mm;
-        margin-top: 3mm;
-      }
-      .info-box, .memo-box { padding: 2.5mm 3.5mm; }
-      .info-list { font-size: 8pt; gap: 1mm; }
-      .memo-lines { gap: 4.5mm; margin-top: 2mm; }
-      .memo-line { height: 2.5mm; }
+      .event-badge { font-size: 6.8pt; }
+      .event-note { font-size: 7pt; }
+      .gap-band { font-size: 6.8pt; }
+      .sheet-footer { grid-template-columns: 1.5fr 1fr !important; gap: 3mm; margin-top: 2.5mm; }
+      .info-box, .memo-box { padding: 2mm 3mm; }
+      .info-list { font-size: 7.8pt; gap: 0.8mm; }
+      .memo-lines { gap: 4mm; margin-top: 1.5mm; }
+      .memo-line { height: 2mm; }
     }
   </style>
 </head>
@@ -756,8 +313,8 @@
         <div class="brand">
           <div class="brand-mark">2P</div>
           <div>
-            <h1>우리 아이들 주간 스케줄표</h1>
-            <p>큰아이 · 둘째 2027년 1월 학원 시간표 (공유 · 인쇄용)</p>
+            <h1>2princess 주간 스케줄표</h1>
+            <p>사랑스런 다현 · 귀여운 윤서 2027년 1월 학원 시간표 (공유 · 인쇄용)</p>
           </div>
         </div>
         <div class="actions">
@@ -769,30 +326,29 @@
       <div class="tabs-row">
         <nav class="tabs" aria-label="시간표 선택">
           <button class="tab active" data-tab="all" type="button">전체 보기 (3장)</button>
-          <button class="tab" data-tab="first" type="button">큰아이</button>
-          <button class="tab" data-tab="second-1" type="button">둘째 1차 (1/4~1/10)</button>
-          <button class="tab" data-tab="second-2" type="button">둘째 2차 (1/11~)</button>
+          <button class="tab" data-tab="first" type="button">사랑스런 다현</button>
+          <button class="tab" data-tab="second-1" type="button">귀여운 윤서 1차 (1/4~1/10)</button>
+          <button class="tab" data-tab="second-2" type="button">귀여운 윤서 2차 (1/11~)</button>
         </nav>
         <div class="status-pill" id="statusPill"></div>
       </div>
     </header>
 
+    <noscript>
+      <p style="padding:20px;background:#fff;border-radius:12px;">시간표를 표시하려면 브라우저의 자바스크립트를 켜 주세요.</p>
+    </noscript>
     <main class="sheets" id="sheets"></main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* ============================================================
-       시간표 수정이 필요할 때는 아래 SCHEDULES 데이터만 바꾸면 됩니다.
-       (예: 미정 종료 시각이 정해지면 timeText / end 값을 수정하세요)
-    ============================================================ */
     const SCHEDULES = [
       {
         id: 'first',
         theme: 'rose',
-        badge: '큰아이 · FIRST',
-        title: '큰아이 주간 스케줄표',
+        badge: '사랑스런 다현',
+        title: '사랑스런 다현 주간 스케줄표',
         subtitle: '월 ~ 일 전체 일정 · 오후 / 저녁 기준',
         periodLabel: '적용 기간',
         periodValue: '2027년 1월 ~ (디지털 드로잉 1/15~)',
@@ -808,75 +364,26 @@
         ],
         legendNote: '※ 점선 테두리는 시작일 변경 예정 또는 종료 시각 미정 수업',
         days: [
-          {
-            label: '월', weekdayIndex: 1,
-            events: [
-              { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }
-            ]
-          },
-          {
-            label: '화', weekdayIndex: 2,
-            events: [
-              { subject: '국어', type: 'kor', start: '17:00', end: '19:00', timeText: '17:00 ~ 19:00' },
-              { subject: '미술', type: 'art', start: '19:00', end: '22:00', timeText: '19:00 ~ 22:00', badge: '연속' }
-            ]
-          },
-          {
-            label: '수', weekdayIndex: 3,
-            events: [
-              { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }
-            ]
-          },
-          {
-            label: '목', weekdayIndex: 4,
-            events: [
-              { subject: '국어', type: 'kor', start: '17:00', end: '19:00', timeText: '17:00 ~ 19:00' },
-              { subject: '미술', type: 'art', start: '19:00', end: '22:00', timeText: '19:00 ~ 22:00', badge: '연속' }
-            ]
-          },
-          {
-            label: '금', weekdayIndex: 5,
-            gaps: [
-              { start: '17:00', end: '18:30', label: '여유 1시간 30분' }
-            ],
-            events: [
-              { subject: '디지털 드로잉', type: 'drw', start: '14:00', end: '17:00', timeText: '14:00 ~ 17:00', badge: '1/15~' },
-              { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }
-            ]
-          },
-          {
-            label: '토', weekdayIndex: 6, isWeekend: true,
-            events: [
-              {
-                subject: '수학 → 과학', type: 'tbd', start: '12:30', end: '15:30',
-                timeText: '12:30 ~ 미정',
-                note: '수학 종료: ____ : ____\n과학 종료: ____ : ____'
-              }
-            ]
-          },
-          {
-            label: '일', weekdayIndex: 0, isWeekend: true,
-            events: [
-              {
-                subject: '수학 → 과학', type: 'tbd', start: '12:30', end: '15:30',
-                timeText: '12:30 ~ 미정',
-                note: '수학 종료: ____ : ____\n과학 종료: ____ : ____'
-              }
-            ]
-          }
+          { label: '월', weekdayIndex: 1, events: [{ subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }] },
+          { label: '화', weekdayIndex: 2, events: [{ subject: '국어', type: 'kor', start: '17:00', end: '19:00', timeText: '17:00 ~ 19:00' }, { subject: '미술', type: 'art', start: '19:00', end: '22:00', timeText: '19:00 ~ 22:00', badge: '연속' }] },
+          { label: '수', weekdayIndex: 3, events: [{ subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }] },
+          { label: '목', weekdayIndex: 4, events: [{ subject: '국어', type: 'kor', start: '17:00', end: '19:00', timeText: '17:00 ~ 19:00' }, { subject: '미술', type: 'art', start: '19:00', end: '22:00', timeText: '19:00 ~ 22:00', badge: '연속' }] },
+          { label: '금', weekdayIndex: 5, gaps: [{ start: '17:00', end: '18:30', label: '여유 1시간 30분' }], events: [{ subject: '디지털 드로잉', type: 'drw', start: '14:00', end: '17:00', timeText: '14:00 ~ 17:00', badge: '1/15~' }, { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }] },
+          { label: '토', weekdayIndex: 6, isWeekend: true, events: [{ subject: '수학 → 과학', type: 'tbd', start: '12:30', end: '15:30', timeText: '12:30 ~ 미정', note: '수학 종료: ____ : ____\n과학 종료: ____ : ____' }] },
+          { label: '일', weekdayIndex: 0, isWeekend: true, events: [{ subject: '수학 → 과학', type: 'tbd', start: '12:30', end: '15:30', timeText: '12:30 ~ 미정', note: '수학 종료: ____ : ____\n과학 종료: ____ : ____' }] }
         ],
         notes: [
           '금요일 디지털 드로잉은 2027년 1월 15일(금)부터 시작됩니다. (이전 금요일은 영어만 진행)',
           '화·목 국어 종료(19:00) 직후 미술 수업으로 바로 이어지므로 이동 시간과 저녁 식사를 챙겨 주세요.',
           '토·일 주말은 12:30부터 수학 → 과학 순서로 진행되며, 종료 시각 확정 시 위 칸에 적어 주세요.',
-          '픽업 참고: 1/15(금)부터 금요일 디지털 드로잉(14:00~17:00) 안에 둘째 수학(15:00~16:00)이 겹칩니다.'
+          '픽업 참고: 1/15(금)부터 금요일 디지털 드로잉(14:00~17:00) 안에 귀여운 윤서 수학(15:00~16:00)이 겹칩니다.'
         ]
       },
       {
         id: 'second-1',
         theme: 'sky',
-        badge: '둘째 · 1차',
-        title: '둘째 주간 스케줄표 (1차)',
+        badge: '귀여운 윤서 · 1차',
+        title: '귀여운 윤서 주간 스케줄표 (1차)',
         subtitle: '월 ~ 금 평일 일정 · 영어 시간 변경 전',
         periodLabel: '적용 기간',
         periodValue: '2027년 1월 4일(월) ~ 1월 10일(일)',
@@ -889,64 +396,26 @@
           { type: 'kor', label: '국어' },
           { type: 'sci', label: '과학' }
         ],
-        legendNote: '※ 1월 11일(월)부터는 영어 시간이 오전 11:00로 변경됩니다 (둘째 2차 시트 확인)',
+        legendNote: '※ 1월 11일(월)부터는 영어 시간이 오전 11:00로 변경됩니다 (귀여운 윤서 2차 시트 확인)',
         days: [
-          {
-            label: '월', date: '1/4', weekdayIndex: 1,
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }
-            ]
-          },
-          {
-            label: '화', date: '1/5', weekdayIndex: 2,
-            gaps: [
-              { start: '16:00', end: '16:30', label: '휴식 30분' }
-            ],
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
-              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
-            ]
-          },
-          {
-            label: '수', date: '1/6', weekdayIndex: 3,
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }
-            ]
-          },
-          {
-            label: '목', date: '1/7', weekdayIndex: 4,
-            gaps: [
-              { start: '16:00', end: '16:30', label: '휴식 30분' }
-            ],
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
-              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
-            ]
-          },
-          {
-            label: '금', date: '1/8', weekdayIndex: 5,
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }
-            ]
-          }
+          { label: '월', date: '1/4', weekdayIndex: 1, events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }] },
+          { label: '화', date: '1/5', weekdayIndex: 2, gaps: [{ start: '16:00', end: '16:30', label: '휴식 30분' }], events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' }, { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }] },
+          { label: '수', date: '1/6', weekdayIndex: 3, events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }] },
+          { label: '목', date: '1/7', weekdayIndex: 4, gaps: [{ start: '16:00', end: '16:30', label: '휴식 30분' }], events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' }, { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }] },
+          { label: '금', date: '1/8', weekdayIndex: 5, events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }] }
         ],
         notes: [
           '월·수·금은 수학 종료(16:00) 직후 영어가 바로 이어지고, 화·목은 국어 종료(18:00) 직후 과학이 이어집니다.',
           '화·목 수학 종료(16:00)와 국어 시작(16:30) 사이에 30분 간식·휴식 시간이 있습니다.',
-          '픽업 참고: 월·수·금 18:00 둘째 영어 하원 뒤 18:30 큰아이 영어 등원이 30분 간격으로 이어집니다.',
-          '화·목 19:00 큰아이 국어→미술 이동, 19:30 둘째 과학 하원 동선을 함께 확인해 주세요.'
+          '픽업 참고: 월·수·금 18:00 귀여운 윤서 영어 하원 뒤 18:30 사랑스런 다현 영어 등원이 30분 간격으로 이어집니다.',
+          '화·목 19:00 사랑스런 다현 국어→미술 이동, 19:30 귀여운 윤서 과학 하원 동선을 함께 확인해 주세요.'
         ]
       },
       {
         id: 'second-2',
         theme: 'teal',
-        badge: '둘째 · 2차 (영어 변경)',
-        title: '둘째 주간 스케줄표 (2차)',
+        badge: '귀여운 윤서 · 2차 (영어 변경)',
+        title: '귀여운 윤서 주간 스케줄표 (2차)',
         subtitle: '월 ~ 금 평일 일정 · 월·수·금 영어 오전 11:00 이동 반영',
         periodLabel: '적용 기간',
         periodValue: '2027년 1월 11일(월) ~',
@@ -961,72 +430,25 @@
         ],
         legendNote: '※ 11:00 ~ 13:00* 는 기존 2시간 수업 기준 임시 표기 (확정 시 수정)',
         days: [
-          {
-            label: '월', weekdayIndex: 1,
-            gaps: [
-              { start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }
-            ],
-            events: [
-              { subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' },
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }
-            ]
-          },
-          {
-            label: '화', weekdayIndex: 2,
-            gaps: [
-              { start: '16:00', end: '16:30', label: '휴식 30분' }
-            ],
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
-              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
-            ]
-          },
-          {
-            label: '수', weekdayIndex: 3,
-            gaps: [
-              { start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }
-            ],
-            events: [
-              { subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' },
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }
-            ]
-          },
-          {
-            label: '목', weekdayIndex: 4,
-            gaps: [
-              { start: '16:00', end: '16:30', label: '휴식 30분' }
-            ],
-            events: [
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
-              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
-              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
-            ]
-          },
-          {
-            label: '금', weekdayIndex: 5,
-            gaps: [
-              { start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }
-            ],
-            events: [
-              { subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' },
-              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }
-            ]
-          }
+          { label: '월', weekdayIndex: 1, gaps: [{ start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }], events: [{ subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' }, { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }] },
+          { label: '화', weekdayIndex: 2, gaps: [{ start: '16:00', end: '16:30', label: '휴식 30분' }], events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' }, { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }] },
+          { label: '수', weekdayIndex: 3, gaps: [{ start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }], events: [{ subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' }, { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }] },
+          { label: '목', weekdayIndex: 4, gaps: [{ start: '16:00', end: '16:30', label: '휴식 30분' }], events: [{ subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }, { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' }, { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }] },
+          { label: '금', weekdayIndex: 5, gaps: [{ start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }], events: [{ subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' }, { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }] }
         ],
         notes: [
           '월·수·금 영어 종료 시각(13:00*)은 기존 2시간 수업 기준으로 임시 표기했습니다. 실제 종료 시각을 확인해 주세요.',
           '오전 영어 후 수학(15:00) 전까지 약 2시간 여유가 있어 점심 식사와 휴식을 챙기기 좋습니다.',
-          '월·수·금 오후 일정이 16:00에 끝나 늦은 오후 큰아이 영어 등원(18:30)과 동선이 겹치지 않습니다.',
-          '1/15(금)부터는 큰아이 디지털 드로잉(14:00~17:00) 시간 안에 금요일 수학(15:00~16:00) 등하원이 들어옵니다.'
+          '월·수·금 오후 일정이 16:00에 끝나 늦은 오후 사랑스런 다현 영어 등원(18:30)과 동선이 겹치지 않습니다.',
+          '1/15(금)부터는 사랑스런 다현 디지털 드로잉(14:00~17:00) 시간 안에 금요일 수학(15:00~16:00) 등하원이 들어옵니다.'
         ]
       }
     ];
 
-    function toMinutes(hhmm) {
+    const toMinutes = (hhmm) => {
       const [h, m] = hhmm.split(':').map(Number);
       return h * 60 + m;
-    }
+    };
 
     const todayWeekday = new Date().getDay();
 
@@ -1034,41 +456,32 @@
       const now = new Date();
       const ymd = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
       const pill = document.getElementById('statusPill');
-      if (ymd < 20270104) {
-        pill.textContent = '2027년 1월 4일(월) 시작 예정';
-      } else if (ymd <= 20270110) {
-        pill.textContent = '현재 둘째 1차 적용 중 (1/11 오전 영어 변경)';
-      } else if (ymd <= 20270114) {
-        pill.textContent = '현재 둘째 2차 적용 중 (1/15 디지털 드로잉 시작)';
-      } else {
-        pill.textContent = '둘째 2차 · 큰아이 디지털 드로잉 전체 적용 중';
-      }
+      if (ymd < 20270104) pill.textContent = '2027년 1월 4일(월) 시작 예정';
+      else if (ymd <= 20270110) pill.textContent = '현재 귀여운 윤서 1차 적용 중 (1/11 오전 영어 변경)';
+      else if (ymd <= 20270114) pill.textContent = '현재 귀여운 윤서 2차 적용 중 (1/15 디지털 드로잉 시작)';
+      else pill.textContent = '귀여운 윤서 2차 · 사랑스런 다현 디지털 드로잉 전체 적용 중';
     }
 
     function renderSheets() {
-      const container = document.getElementById('sheets');
-      container.innerHTML = SCHEDULES.map((s) => {
+      document.getElementById('sheets').innerHTML = SCHEDULES.map((s) => {
         const totalHours = s.endHour - s.startHour;
         const totalMin = totalHours * 60;
         const startMin = s.startHour * 60;
 
-        const ticks = [];
-        for (let h = s.startHour; h <= s.endHour; h++) {
-          const pct = ((h - s.startHour) / totalHours) * 100;
-          const cls = h === s.startHour ? 'first' : (h === s.endHour ? 'last' : '');
-          ticks.push(`<div class="time-tick ${cls}" style="top:${pct}%">${String(h).padStart(2, '0')}:00</div>`);
-        }
-
-        const headCells = s.days.map((d) => {
-          const isToday = d.weekdayIndex === todayWeekday;
-          return `
-            <div class="grid-head-cell ${d.isWeekend ? 'weekend' : ''}">
-              <span>${d.label}</span>
-              ${d.date ? `<span class="grid-head-date">(${d.date})</span>` : ''}
-              ${isToday ? '<span class="today-dot" title="오늘 요일"></span>' : ''}
-            </div>
-          `;
+        const ticks = Array.from({ length: totalHours + 1 }, (_, i) => {
+          const h = s.startHour + i;
+          const pct = (i / totalHours) * 100;
+          const cls = i === 0 ? 'first' : (i === totalHours ? 'last' : '');
+          return `<div class="time-tick ${cls}" style="top:${pct}%">${String(h).padStart(2, '0')}:00</div>`;
         }).join('');
+
+        const headCells = s.days.map((d) => `
+          <div class="grid-head-cell ${d.isWeekend ? 'weekend' : ''}">
+            <span>${d.label}</span>
+            ${d.date ? `<span class="grid-head-date">(${d.date})</span>` : ''}
+            ${d.weekdayIndex === todayWeekday ? '<span class="today-dot" title="오늘 요일"></span>' : ''}
+          </div>
+        `).join('');
 
         const dayCols = s.days.map((d) => {
           const gapsHtml = (d.gaps || []).map((g) => {
@@ -1082,10 +495,9 @@
             const top = ((toMinutes(ev.start) - startMin) / totalMin) * 100;
             const height = (dur / totalMin) * 100;
             const isCompact = dur <= 60 && totalHours >= 9;
-            const dashStyle = ev.dashed ? 'border-style:dashed;' : '';
             return `
-              <div class="event-card ${ev.type} ${isCompact ? 'compact' : ''}"
-                   style="top:calc(${top}% + 1px);height:calc(${height}% - 2px);${dashStyle}">
+              <div class="event-card ${ev.type} ${ev.dashed ? 'dashed' : ''} ${isCompact ? 'compact' : ''}"
+                   style="top:calc(${top}% + 1px);height:calc(${height}% - 2px);">
                 <div class="event-top">
                   <span class="event-subject">${ev.subject}</span>
                   ${(!isCompact && ev.badge) ? `<span class="event-badge">${ev.badge}</span>` : ''}
@@ -1100,52 +512,37 @@
         }).join('');
 
         const mobileCards = s.days.map((d) => {
-          const items = [];
-          d.events.forEach((ev) => {
-            items.push({ kind: 'event', start: toMinutes(ev.start), data: ev });
-          });
-          (d.gaps || []).forEach((g) => {
-            items.push({ kind: 'gap', start: toMinutes(g.start), data: g });
-          });
-          items.sort((a, b) => a.start - b.start);
+          const items = [
+            ...d.events.map((data) => ({ kind: 'event', start: toMinutes(data.start), data })),
+            ...(d.gaps || []).map((data) => ({ kind: 'gap', start: toMinutes(data.start), data }))
+          ].sort((a, b) => a.start - b.start);
 
-          const bodyHtml = items.map((item) => {
-            if (item.kind === 'gap') {
-              return `<div class="m-gap">${item.data.label} (${item.data.start} ~ ${item.data.end})</div>`;
-            }
-            const ev = item.data;
-            const dashStyle = ev.dashed ? 'border-style:dashed;' : '';
-            return `
-              <div class="m-item ${ev.type}" style="${dashStyle}">
-                <div class="m-item-left">
+          const bodyHtml = items.map(({ kind, data }) => kind === 'gap'
+            ? `<div class="m-gap">${data.label} (${data.start} ~ ${data.end})</div>`
+            : `
+              <div class="m-item ${data.type} ${data.dashed ? 'dashed' : ''}">
+                <div>
                   <div class="m-item-title">
-                    <span>${ev.subject}</span>
-                    ${ev.badge ? `<span class="event-badge">${ev.badge}</span>` : ''}
+                    <span>${data.subject}</span>
+                    ${data.badge ? `<span class="event-badge">${data.badge}</span>` : ''}
                   </div>
-                  <div class="m-item-time">${ev.timeText}</div>
+                  <div class="m-item-time">${data.timeText}</div>
                 </div>
-                ${ev.note ? `<div class="m-item-sub">${ev.note}</div>` : ''}
+                ${data.note ? `<div class="m-item-sub">${data.note}</div>` : ''}
               </div>
-            `;
-          }).join('');
+            `
+          ).join('');
 
-          const isToday = d.weekdayIndex === todayWeekday;
           return `
             <div class="m-day">
               <div class="m-day-head">
-                <span>${d.label}요일 ${d.date ? `(${d.date})` : ''} ${isToday ? '· 오늘 요일' : ''}</span>
+                <span>${d.label}요일 ${d.date ? `(${d.date})` : ''} ${d.weekdayIndex === todayWeekday ? '· 오늘 요일' : ''}</span>
                 <span style="font-size:12px;color:#64748b;font-weight:600;">수업 ${d.events.length}개</span>
               </div>
               <div class="m-day-body">${bodyHtml}</div>
             </div>
           `;
         }).join('');
-
-        const legendHtml = s.legend.map((l) =>
-          `<div class="legend-item"><span class="swatch ${l.type}"></span><span>${l.label}</span></div>`
-        ).join('');
-
-        const notesHtml = s.notes.map((n) => `<li>${n}</li>`).join('');
 
         return `
           <section class="sheet theme-${s.theme}" id="sheet-${s.id}" data-id="${s.id}">
@@ -1160,37 +557,23 @@
                 <div class="sheet-period-value">${s.periodValue}</div>
               </div>
             </div>
-
             <div class="legend-bar">
-              <div class="legend">${legendHtml}</div>
+              <div class="legend">${s.legend.map((l) => `<div class="legend-item"><span class="swatch ${l.type}"></span><span>${l.label}</span></div>`).join('')}</div>
               <div class="legend-note">${s.legendNote}</div>
             </div>
-
             <div class="grid-wrap" style="--cols:${s.days.length};--hours:${totalHours};--grid-h:${s.gridHeight}px;">
-              <div class="grid-head">
-                <div class="grid-head-cell">시간</div>
-                ${headCells}
-              </div>
-              <div class="grid-body">
-                <div class="time-axis">${ticks.join('')}</div>
-                ${dayCols}
-              </div>
+              <div class="grid-head"><div class="grid-head-cell">시간</div>${headCells}</div>
+              <div class="grid-body"><div class="time-axis">${ticks}</div>${dayCols}</div>
             </div>
-
             <div class="mobile-wrap">${mobileCards}</div>
-
             <div class="sheet-footer">
               <div class="info-box">
                 <div class="box-title">참고 및 확인 사항</div>
-                <ul class="info-list">${notesHtml}</ul>
+                <ul class="info-list">${s.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
               </div>
               <div class="memo-box">
                 <div class="box-title">학원 연락처 · 등하원 메모</div>
-                <div class="memo-lines">
-                  <div class="memo-line"></div>
-                  <div class="memo-line"></div>
-                  <div class="memo-line"></div>
-                </div>
+                <div class="memo-lines"><div class="memo-line"></div><div class="memo-line"></div><div class="memo-line"></div></div>
               </div>
             </div>
           </section>
@@ -1201,16 +584,11 @@
     let currentTab = 'all';
 
     function setTab(tab, updateHash = true) {
-      const valid = ['all', 'first', 'second-1', 'second-2'];
-      currentTab = valid.includes(tab) ? tab : 'all';
+      currentTab = ['all', 'first', 'second-1', 'second-2'].includes(tab) ? tab : 'all';
+      document.querySelectorAll('.tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === currentTab));
 
-      document.querySelectorAll('.tab').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === currentTab);
-      });
-
-      const sheets = Array.from(document.querySelectorAll('.sheet'));
       let lastVisible = null;
-      sheets.forEach((el) => {
+      document.querySelectorAll('.sheet').forEach((el) => {
         const show = currentTab === 'all' || el.dataset.id === currentTab;
         el.classList.toggle('hidden', !show);
         el.classList.remove('last-visible');
@@ -1219,9 +597,7 @@
       if (lastVisible) lastVisible.classList.add('last-visible');
 
       if (updateHash) {
-        try {
-          window.history.replaceState(null, '', currentTab === 'all' ? '#' : '#' + currentTab);
-        } catch (e) {}
+        try { window.history.replaceState(null, '', currentTab === 'all' ? '#' : '#' + currentTab); } catch (e) {}
       }
     }
 
@@ -1236,11 +612,8 @@
     function copyShareLink() {
       const base = window.location.href.split('#')[0];
       const shareUrl = currentTab === 'all' ? base : `${base}#${currentTab}`;
-
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(shareUrl)
-          .then(() => showToast('공유 링크가 복사되었습니다!'))
-          .catch(() => fallbackCopy(shareUrl));
+        navigator.clipboard.writeText(shareUrl).then(() => showToast('공유 링크가 복사되었습니다!')).catch(() => fallbackCopy(shareUrl));
       } else {
         fallbackCopy(shareUrl);
       }
@@ -1253,29 +626,19 @@
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('공유 링크가 복사되었습니다!');
-      } catch (e) {
-        showToast('주소창의 링크를 복사해 주세요.');
-      }
+      try { document.execCommand('copy'); showToast('공유 링크가 복사되었습니다!'); }
+      catch (e) { showToast('주소창의 링크를 복사해 주세요.'); }
       document.body.removeChild(ta);
     }
 
     updateStatusPill();
     renderSheets();
+    setTab((window.location.hash || '').replace('#', '') || 'all', false);
 
-    const initialHash = (window.location.hash || '').replace('#', '');
-    setTab(initialHash || 'all', false);
-
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.addEventListener('click', () => setTab(btn.dataset.tab));
-    });
+    document.querySelectorAll('.tab').forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
     document.getElementById('copyBtn').addEventListener('click', copyShareLink);
     document.getElementById('printBtn').addEventListener('click', () => window.print());
-    window.addEventListener('hashchange', () => {
-      setTab((window.location.hash || '').replace('#', '') || 'all', false);
-    });
+    window.addEventListener('hashchange', () => setTab((window.location.hash || '').replace('#', '') || 'all', false));
   </script>
 </body>
 </html>
