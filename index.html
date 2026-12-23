@@ -705,4 +705,577 @@
       .sheet {
         box-shadow: none !important;
         border: 1.5px solid #cbd5e1 !important;
-        border-radius
+        border-radius: 10px !important;
+        padding: 5.5mm 6.5mm !important;
+        margin: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+      .sheet.last-visible {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .sheet.hidden { display: none !important; }
+
+      .sheet-header { padding-bottom: 3mm; margin-bottom: 2.5mm; }
+      .sheet-title { font-size: 18pt; }
+      .sheet-sub { font-size: 9pt; }
+      .sheet-period-value { font-size: 10.5pt; }
+      .legend-bar { margin-bottom: 2.5mm; }
+      .legend-item { font-size: 8.5pt; }
+      .legend-note { font-size: 8pt; }
+
+      .grid-body { height: 118mm !important; }
+      .grid-head-cell { padding: 2mm 1mm; font-size: 9.5pt; }
+      .event-subject { font-size: 9.5pt; }
+      .event-time { font-size: 8pt; }
+      .event-card.compact .event-subject { font-size: 8.5pt; }
+      .event-card.compact .event-time { font-size: 7.5pt; }
+      .event-badge { font-size: 7pt; }
+      .event-note { font-size: 7.2pt; }
+      .gap-band { font-size: 7pt; }
+
+      .sheet-footer {
+        grid-template-columns: 1.5fr 1fr !important;
+        gap: 3mm;
+        margin-top: 3mm;
+      }
+      .info-box, .memo-box { padding: 2.5mm 3.5mm; }
+      .info-list { font-size: 8pt; gap: 1mm; }
+      .memo-lines { gap: 4.5mm; margin-top: 2mm; }
+      .memo-line { height: 2.5mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar no-print">
+      <div class="topbar-head">
+        <div class="brand">
+          <div class="brand-mark">2P</div>
+          <div>
+            <h1>우리 아이들 주간 스케줄표</h1>
+            <p>큰아이 · 둘째 2027년 1월 학원 시간표 (공유 · 인쇄용)</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copyBtn" type="button">링크 복사</button>
+          <button class="btn btn-primary" id="printBtn" type="button">인쇄 / PDF 저장</button>
+        </div>
+      </div>
+
+      <div class="tabs-row">
+        <nav class="tabs" aria-label="시간표 선택">
+          <button class="tab active" data-tab="all" type="button">전체 보기 (3장)</button>
+          <button class="tab" data-tab="first" type="button">큰아이</button>
+          <button class="tab" data-tab="second-1" type="button">둘째 1차 (1/4~1/10)</button>
+          <button class="tab" data-tab="second-2" type="button">둘째 2차 (1/11~)</button>
+        </nav>
+        <div class="status-pill" id="statusPill"></div>
+      </div>
+    </header>
+
+    <main class="sheets" id="sheets"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       시간표 수정이 필요할 때는 아래 SCHEDULES 데이터만 바꾸면 됩니다.
+       (예: 미정 종료 시각이 정해지면 timeText / end 값을 수정하세요)
+    ============================================================ */
+    const SCHEDULES = [
+      {
+        id: 'first',
+        theme: 'rose',
+        badge: '큰아이 · FIRST',
+        title: '큰아이 주간 스케줄표',
+        subtitle: '월 ~ 일 전체 일정 · 오후 / 저녁 기준',
+        periodLabel: '적용 기간',
+        periodValue: '2027년 1월 ~ (디지털 드로잉 1/15~)',
+        startHour: 12,
+        endHour: 22,
+        gridHeight: 480,
+        legend: [
+          { type: 'eng', label: '영어' },
+          { type: 'kor', label: '국어' },
+          { type: 'art', label: '미술' },
+          { type: 'drw', label: '디지털 드로잉 (1/15~)' },
+          { type: 'tbd', label: '수학 → 과학 (종료 미정)' }
+        ],
+        legendNote: '※ 점선 테두리는 시작일 변경 예정 또는 종료 시각 미정 수업',
+        days: [
+          {
+            label: '월', weekdayIndex: 1,
+            events: [
+              { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }
+            ]
+          },
+          {
+            label: '화', weekdayIndex: 2,
+            events: [
+              { subject: '국어', type: 'kor', start: '17:00', end: '19:00', timeText: '17:00 ~ 19:00' },
+              { subject: '미술', type: 'art', start: '19:00', end: '22:00', timeText: '19:00 ~ 22:00', badge: '연속' }
+            ]
+          },
+          {
+            label: '수', weekdayIndex: 3,
+            events: [
+              { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }
+            ]
+          },
+          {
+            label: '목', weekdayIndex: 4,
+            events: [
+              { subject: '국어', type: 'kor', start: '17:00', end: '19:00', timeText: '17:00 ~ 19:00' },
+              { subject: '미술', type: 'art', start: '19:00', end: '22:00', timeText: '19:00 ~ 22:00', badge: '연속' }
+            ]
+          },
+          {
+            label: '금', weekdayIndex: 5,
+            gaps: [
+              { start: '17:00', end: '18:30', label: '여유 1시간 30분' }
+            ],
+            events: [
+              { subject: '디지털 드로잉', type: 'drw', start: '14:00', end: '17:00', timeText: '14:00 ~ 17:00', badge: '1/15~' },
+              { subject: '영어', type: 'eng', start: '18:30', end: '20:30', timeText: '18:30 ~ 20:30' }
+            ]
+          },
+          {
+            label: '토', weekdayIndex: 6, isWeekend: true,
+            events: [
+              {
+                subject: '수학 → 과학', type: 'tbd', start: '12:30', end: '15:30',
+                timeText: '12:30 ~ 미정',
+                note: '수학 종료: ____ : ____\n과학 종료: ____ : ____'
+              }
+            ]
+          },
+          {
+            label: '일', weekdayIndex: 0, isWeekend: true,
+            events: [
+              {
+                subject: '수학 → 과학', type: 'tbd', start: '12:30', end: '15:30',
+                timeText: '12:30 ~ 미정',
+                note: '수학 종료: ____ : ____\n과학 종료: ____ : ____'
+              }
+            ]
+          }
+        ],
+        notes: [
+          '금요일 디지털 드로잉은 2027년 1월 15일(금)부터 시작됩니다. (이전 금요일은 영어만 진행)',
+          '화·목 국어 종료(19:00) 직후 미술 수업으로 바로 이어지므로 이동 시간과 저녁 식사를 챙겨 주세요.',
+          '토·일 주말은 12:30부터 수학 → 과학 순서로 진행되며, 종료 시각 확정 시 위 칸에 적어 주세요.',
+          '픽업 참고: 1/15(금)부터 금요일 디지털 드로잉(14:00~17:00) 안에 둘째 수학(15:00~16:00)이 겹칩니다.'
+        ]
+      },
+      {
+        id: 'second-1',
+        theme: 'sky',
+        badge: '둘째 · 1차',
+        title: '둘째 주간 스케줄표 (1차)',
+        subtitle: '월 ~ 금 평일 일정 · 영어 시간 변경 전',
+        periodLabel: '적용 기간',
+        periodValue: '2027년 1월 4일(월) ~ 1월 10일(일)',
+        startHour: 14,
+        endHour: 20,
+        gridHeight: 450,
+        legend: [
+          { type: 'mth', label: '수학' },
+          { type: 'eng', label: '영어' },
+          { type: 'kor', label: '국어' },
+          { type: 'sci', label: '과학' }
+        ],
+        legendNote: '※ 1월 11일(월)부터는 영어 시간이 오전 11:00로 변경됩니다 (둘째 2차 시트 확인)',
+        days: [
+          {
+            label: '월', date: '1/4', weekdayIndex: 1,
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }
+            ]
+          },
+          {
+            label: '화', date: '1/5', weekdayIndex: 2,
+            gaps: [
+              { start: '16:00', end: '16:30', label: '휴식 30분' }
+            ],
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
+              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
+            ]
+          },
+          {
+            label: '수', date: '1/6', weekdayIndex: 3,
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }
+            ]
+          },
+          {
+            label: '목', date: '1/7', weekdayIndex: 4,
+            gaps: [
+              { start: '16:00', end: '16:30', label: '휴식 30분' }
+            ],
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
+              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
+            ]
+          },
+          {
+            label: '금', date: '1/8', weekdayIndex: 5,
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '영어', type: 'eng', start: '16:00', end: '18:00', timeText: '16:00 ~ 18:00', badge: '연속' }
+            ]
+          }
+        ],
+        notes: [
+          '월·수·금은 수학 종료(16:00) 직후 영어가 바로 이어지고, 화·목은 국어 종료(18:00) 직후 과학이 이어집니다.',
+          '화·목 수학 종료(16:00)와 국어 시작(16:30) 사이에 30분 간식·휴식 시간이 있습니다.',
+          '픽업 참고: 월·수·금 18:00 둘째 영어 하원 뒤 18:30 큰아이 영어 등원이 30분 간격으로 이어집니다.',
+          '화·목 19:00 큰아이 국어→미술 이동, 19:30 둘째 과학 하원 동선을 함께 확인해 주세요.'
+        ]
+      },
+      {
+        id: 'second-2',
+        theme: 'teal',
+        badge: '둘째 · 2차 (영어 변경)',
+        title: '둘째 주간 스케줄표 (2차)',
+        subtitle: '월 ~ 금 평일 일정 · 월·수·금 영어 오전 11:00 이동 반영',
+        periodLabel: '적용 기간',
+        periodValue: '2027년 1월 11일(월) ~',
+        startHour: 10,
+        endHour: 20,
+        gridHeight: 480,
+        legend: [
+          { type: 'eng', label: '영어 (오전 변경)' },
+          { type: 'mth', label: '수학' },
+          { type: 'kor', label: '국어' },
+          { type: 'sci', label: '과학' }
+        ],
+        legendNote: '※ 11:00 ~ 13:00* 는 기존 2시간 수업 기준 임시 표기 (확정 시 수정)',
+        days: [
+          {
+            label: '월', weekdayIndex: 1,
+            gaps: [
+              { start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }
+            ],
+            events: [
+              { subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' },
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }
+            ]
+          },
+          {
+            label: '화', weekdayIndex: 2,
+            gaps: [
+              { start: '16:00', end: '16:30', label: '휴식 30분' }
+            ],
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
+              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
+            ]
+          },
+          {
+            label: '수', weekdayIndex: 3,
+            gaps: [
+              { start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }
+            ],
+            events: [
+              { subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' },
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }
+            ]
+          },
+          {
+            label: '목', weekdayIndex: 4,
+            gaps: [
+              { start: '16:00', end: '16:30', label: '휴식 30분' }
+            ],
+            events: [
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' },
+              { subject: '국어', type: 'kor', start: '16:30', end: '18:00', timeText: '16:30 ~ 18:00' },
+              { subject: '과학', type: 'sci', start: '18:00', end: '19:30', timeText: '18:00 ~ 19:30', badge: '연속' }
+            ]
+          },
+          {
+            label: '금', weekdayIndex: 5,
+            gaps: [
+              { start: '13:00', end: '15:00', label: '점심 · 휴식 2시간' }
+            ],
+            events: [
+              { subject: '영어', type: 'eng', start: '11:00', end: '13:00', timeText: '11:00 ~ 13:00*', badge: '시간 변경', dashed: true, note: '실제 종료: ____ : ____' },
+              { subject: '수학', type: 'mth', start: '15:00', end: '16:00', timeText: '15:00 ~ 16:00' }
+            ]
+          }
+        ],
+        notes: [
+          '월·수·금 영어 종료 시각(13:00*)은 기존 2시간 수업 기준으로 임시 표기했습니다. 실제 종료 시각을 확인해 주세요.',
+          '오전 영어 후 수학(15:00) 전까지 약 2시간 여유가 있어 점심 식사와 휴식을 챙기기 좋습니다.',
+          '월·수·금 오후 일정이 16:00에 끝나 늦은 오후 큰아이 영어 등원(18:30)과 동선이 겹치지 않습니다.',
+          '1/15(금)부터는 큰아이 디지털 드로잉(14:00~17:00) 시간 안에 금요일 수학(15:00~16:00) 등하원이 들어옵니다.'
+        ]
+      }
+    ];
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    const todayWeekday = new Date().getDay();
+
+    function updateStatusPill() {
+      const now = new Date();
+      const ymd = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+      const pill = document.getElementById('statusPill');
+      if (ymd < 20270104) {
+        pill.textContent = '2027년 1월 4일(월) 시작 예정';
+      } else if (ymd <= 20270110) {
+        pill.textContent = '현재 둘째 1차 적용 중 (1/11 오전 영어 변경)';
+      } else if (ymd <= 20270114) {
+        pill.textContent = '현재 둘째 2차 적용 중 (1/15 디지털 드로잉 시작)';
+      } else {
+        pill.textContent = '둘째 2차 · 큰아이 디지털 드로잉 전체 적용 중';
+      }
+    }
+
+    function renderSheets() {
+      const container = document.getElementById('sheets');
+      container.innerHTML = SCHEDULES.map((s) => {
+        const totalHours = s.endHour - s.startHour;
+        const totalMin = totalHours * 60;
+        const startMin = s.startHour * 60;
+
+        const ticks = [];
+        for (let h = s.startHour; h <= s.endHour; h++) {
+          const pct = ((h - s.startHour) / totalHours) * 100;
+          const cls = h === s.startHour ? 'first' : (h === s.endHour ? 'last' : '');
+          ticks.push(`<div class="time-tick ${cls}" style="top:${pct}%">${String(h).padStart(2, '0')}:00</div>`);
+        }
+
+        const headCells = s.days.map((d) => {
+          const isToday = d.weekdayIndex === todayWeekday;
+          return `
+            <div class="grid-head-cell ${d.isWeekend ? 'weekend' : ''}">
+              <span>${d.label}</span>
+              ${d.date ? `<span class="grid-head-date">(${d.date})</span>` : ''}
+              ${isToday ? '<span class="today-dot" title="오늘 요일"></span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        const dayCols = s.days.map((d) => {
+          const gapsHtml = (d.gaps || []).map((g) => {
+            const top = ((toMinutes(g.start) - startMin) / totalMin) * 100;
+            const height = ((toMinutes(g.end) - toMinutes(g.start)) / totalMin) * 100;
+            return `<div class="gap-band" style="top:calc(${top}% + 1px);height:calc(${height}% - 2px);">${g.label}</div>`;
+          }).join('');
+
+          const eventsHtml = d.events.map((ev) => {
+            const dur = toMinutes(ev.end) - toMinutes(ev.start);
+            const top = ((toMinutes(ev.start) - startMin) / totalMin) * 100;
+            const height = (dur / totalMin) * 100;
+            const isCompact = dur <= 60 && totalHours >= 9;
+            const dashStyle = ev.dashed ? 'border-style:dashed;' : '';
+            return `
+              <div class="event-card ${ev.type} ${isCompact ? 'compact' : ''}"
+                   style="top:calc(${top}% + 1px);height:calc(${height}% - 2px);${dashStyle}">
+                <div class="event-top">
+                  <span class="event-subject">${ev.subject}</span>
+                  ${(!isCompact && ev.badge) ? `<span class="event-badge">${ev.badge}</span>` : ''}
+                </div>
+                <div class="event-time">${ev.timeText}</div>
+                ${(!isCompact && ev.note) ? `<div class="event-note">${ev.note}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          return `<div class="day-col ${d.isWeekend ? 'weekend-col' : ''}">${gapsHtml}${eventsHtml}</div>`;
+        }).join('');
+
+        const mobileCards = s.days.map((d) => {
+          const items = [];
+          d.events.forEach((ev) => {
+            items.push({ kind: 'event', start: toMinutes(ev.start), data: ev });
+          });
+          (d.gaps || []).forEach((g) => {
+            items.push({ kind: 'gap', start: toMinutes(g.start), data: g });
+          });
+          items.sort((a, b) => a.start - b.start);
+
+          const bodyHtml = items.map((item) => {
+            if (item.kind === 'gap') {
+              return `<div class="m-gap">${item.data.label} (${item.data.start} ~ ${item.data.end})</div>`;
+            }
+            const ev = item.data;
+            const dashStyle = ev.dashed ? 'border-style:dashed;' : '';
+            return `
+              <div class="m-item ${ev.type}" style="${dashStyle}">
+                <div class="m-item-left">
+                  <div class="m-item-title">
+                    <span>${ev.subject}</span>
+                    ${ev.badge ? `<span class="event-badge">${ev.badge}</span>` : ''}
+                  </div>
+                  <div class="m-item-time">${ev.timeText}</div>
+                </div>
+                ${ev.note ? `<div class="m-item-sub">${ev.note}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          const isToday = d.weekdayIndex === todayWeekday;
+          return `
+            <div class="m-day">
+              <div class="m-day-head">
+                <span>${d.label}요일 ${d.date ? `(${d.date})` : ''} ${isToday ? '· 오늘 요일' : ''}</span>
+                <span style="font-size:12px;color:#64748b;font-weight:600;">수업 ${d.events.length}개</span>
+              </div>
+              <div class="m-day-body">${bodyHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        const legendHtml = s.legend.map((l) =>
+          `<div class="legend-item"><span class="swatch ${l.type}"></span><span>${l.label}</span></div>`
+        ).join('');
+
+        const notesHtml = s.notes.map((n) => `<li>${n}</li>`).join('');
+
+        return `
+          <section class="sheet theme-${s.theme}" id="sheet-${s.id}" data-id="${s.id}">
+            <div class="sheet-header">
+              <div>
+                <div class="sheet-badge">${s.badge}</div>
+                <h2 class="sheet-title">${s.title}</h2>
+                <p class="sheet-sub">${s.subtitle}</p>
+              </div>
+              <div class="sheet-period-box">
+                <div class="sheet-period-label">${s.periodLabel}</div>
+                <div class="sheet-period-value">${s.periodValue}</div>
+              </div>
+            </div>
+
+            <div class="legend-bar">
+              <div class="legend">${legendHtml}</div>
+              <div class="legend-note">${s.legendNote}</div>
+            </div>
+
+            <div class="grid-wrap" style="--cols:${s.days.length};--hours:${totalHours};--grid-h:${s.gridHeight}px;">
+              <div class="grid-head">
+                <div class="grid-head-cell">시간</div>
+                ${headCells}
+              </div>
+              <div class="grid-body">
+                <div class="time-axis">${ticks.join('')}</div>
+                ${dayCols}
+              </div>
+            </div>
+
+            <div class="mobile-wrap">${mobileCards}</div>
+
+            <div class="sheet-footer">
+              <div class="info-box">
+                <div class="box-title">참고 및 확인 사항</div>
+                <ul class="info-list">${notesHtml}</ul>
+              </div>
+              <div class="memo-box">
+                <div class="box-title">학원 연락처 · 등하원 메모</div>
+                <div class="memo-lines">
+                  <div class="memo-line"></div>
+                  <div class="memo-line"></div>
+                  <div class="memo-line"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    let currentTab = 'all';
+
+    function setTab(tab, updateHash = true) {
+      const valid = ['all', 'first', 'second-1', 'second-2'];
+      currentTab = valid.includes(tab) ? tab : 'all';
+
+      document.querySelectorAll('.tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === currentTab);
+      });
+
+      const sheets = Array.from(document.querySelectorAll('.sheet'));
+      let lastVisible = null;
+      sheets.forEach((el) => {
+        const show = currentTab === 'all' || el.dataset.id === currentTab;
+        el.classList.toggle('hidden', !show);
+        el.classList.remove('last-visible');
+        if (show) lastVisible = el;
+      });
+      if (lastVisible) lastVisible.classList.add('last-visible');
+
+      if (updateHash) {
+        try {
+          window.history.replaceState(null, '', currentTab === 'all' ? '#' : '#' + currentTab);
+        } catch (e) {}
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyShareLink() {
+      const base = window.location.href.split('#')[0];
+      const shareUrl = currentTab === 'all' ? base : `${base}#${currentTab}`;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => showToast('공유 링크가 복사되었습니다!'))
+          .catch(() => fallbackCopy(shareUrl));
+      } else {
+        fallbackCopy(shareUrl);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('공유 링크가 복사되었습니다!');
+      } catch (e) {
+        showToast('주소창의 링크를 복사해 주세요.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    updateStatusPill();
+    renderSheets();
+
+    const initialHash = (window.location.hash || '').replace('#', '');
+    setTab(initialHash || 'all', false);
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+    document.getElementById('copyBtn').addEventListener('click', copyShareLink);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    window.addEventListener('hashchange', () => {
+      setTab((window.location.hash || '').replace('#', '') || 'all', false);
+    });
+  </script>
+</body>
+</html>
